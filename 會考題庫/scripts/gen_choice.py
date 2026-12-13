@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from gen_common import gen_one, render_text, eval_env, prep_figure, _num  # noqa: E402,F401
 from figures import render_question_png                # noqa: E402
+from web_questions import question_web, text_block
 
 BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
@@ -242,7 +243,7 @@ def main():
     targets = [i % 4 for i in range(len(plan) + 8)]
     rnd.shuffle(targets)
 
-    questions, previews = [], []
+    questions, previews, passages = [], [], {}
     num = 1
     for card in plan:
         if num > n:
@@ -277,6 +278,11 @@ def main():
             if not args.dry:
                 render_question_png(BASE / q["img"], q["num"], stem, opts, figure=fig,
                                     passage=psg, passage_title=ptitle, passage_figure=pfig)
+                passage_id = q["gen"].get("group")
+                if passage_id and passage_id not in passages:
+                    passages[passage_id] = text_block(psg, pfig)
+                q["web"] = question_web(stem, fig, passage_id=passage_id,
+                                        options=[entry["text"] for entry in q["gen"]["options"]])
             questions.append(q)
             previews.append((card, q, stem, opts))
             num += 1
@@ -307,6 +313,10 @@ def main():
     old = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else []
     keep = [o for o in old if o["id"] not in {q["id"] for q in questions}]
     (qf).write_text(json.dumps(keep + questions, ensure_ascii=False, indent=1), encoding="utf-8")
+    if passages:
+        path = DATA / f"passages_{tag}.json"
+        existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        path.write_text(json.dumps({**existing, **passages}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n✓ 題目寫入 {qf.relative_to(BASE)}（本批 {len(questions)} 題，檔內共 {len(keep) + len(questions)} 題）")
 
     log["used"] = sorted(used)

@@ -115,6 +115,7 @@ def build_rubric(card, env):
 # 圖與題目卡排版統一交給共用元件庫 figures.py（非選／選擇題共用同一套）
 
 from figures import render_question_png  # noqa: E402
+from web_questions import question_web
 
 ESSAY_LEAD = "請根據上述資訊回答下列問題，完整寫出你的解題過程並詳細解釋："
 
@@ -275,6 +276,8 @@ def main():
             render_question_png(BASE / img_rel, i + 1, stem, subs,
                                 figure=fig, lead=ESSAY_LEAD)
         q = build_question(card, env, qid, tag, num, img_rel)
+        if not args.dry:
+            q["web"] = question_web(stem + "\n\n" + ESSAY_LEAD, fig, parts=subs)
         questions.append(q)
         rubrics.append(build_rubric_entry(card, env, qid, tag, num, stem, subs))
 

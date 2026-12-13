@@ -28,7 +28,6 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-import cairosvg
 from PIL import Image
 
 # 幾何渲染器：優先用隨專案附帶的 scripts/vendor/，沒有才回頭找開發者本機的全域技能目錄。
@@ -618,6 +617,8 @@ def render_svg(spec: dict) -> str:
 
 
 def svg_to_image(svg: str, width: int | None = None, scale: float = 1.0) -> Image.Image:
+    import cairosvg
+
     kw = {"output_width": width} if width else {"scale": scale}
     png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), background_color="white", **kw)
     return Image.open(io.BytesIO(png)).convert("RGB")

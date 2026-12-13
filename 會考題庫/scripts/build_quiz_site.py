@@ -131,6 +131,7 @@ def main():
     (SITE / "q").mkdir(parents=True)
 
     import build_html as B   # 匯入即重建題庫；提供 make_quiz
+    structured_ids = {q["id"] for q in B.questions if q.get("web")}
     made = 0
     # 若某卷指定了 classes（如 ["902","904"]），就展開成一班一份卷：
     #   code-902、code-904…，班級自動帶入並鎖定，學生只需填座號
@@ -159,9 +160,12 @@ def main():
         d = SITE / "q" / q["code"]
         d.mkdir(parents=True, exist_ok=True)
         pdf_name = "print.pdf" if q.get("print", True) else ""
+        print_html = "print.html" if pdf_name and any(qid in structured_ids for qid in q["qids"]) else ""
+        if print_html:
+            B.make_print_quiz(q["qids"], q["title"], d / print_html)
         B.make_quiz(q["qids"], q["title"], d / "index.html",
                     submit_url=SUBMIT_URL, print_pdf=pdf_name,
-                    fixed_cls=q.get("fixed_cls", ""))
+                    fixed_cls=q.get("fixed_cls", ""), print_html=print_html)
         if pdf_name:
             # 紙本含全部題目（選擇題流排＋非選題附作答框），封面帶該卷網址的 QR code
             quiz_url = f"{args.site_url.rstrip('/')}/q/{q['code']}/" if args.site_url else ""

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """將 data/questions_*.json 與課綱資料嵌入 HTML 模板，產生離線可用的 index.html"""
 import json
+from html import escape as escape_html
 import sys as _sys
 from pathlib import Path
 
@@ -9,6 +10,8 @@ from config import SUBMIT_URL as _CFG_SUBMIT_URL  # noqa: E402  集中設定：�
 
 BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
+QUESTION_CONTENT_JS = Path(__file__).with_name("question_content.js").read_text(encoding="utf-8")
+QUESTION_CONTENT_CSS = '.qstem{margin:0 0 8px;white-space:pre-wrap}\n.qfigure{display:block;width:100%;max-width:25rem;margin:0 auto;border:0}\n.qoptions{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}\n.qtablewrap{overflow-x:auto;margin:8px 0}\n.qtable{border-collapse:collapse;margin:0 auto;text-align:center}\n.qtable caption{padding:4px;font-weight:700}\n.qtable :is(th,td){border:1px solid #64748b;padding:6px clamp(5px,2vw,14px);white-space:nowrap}\n.qtable th{background:#f1f5f9}\n.qpassage{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}\n'
 
 questions = []
 for y in range(103, 116):
@@ -20,6 +23,14 @@ for _f in sorted(DATA.glob("questions_*.json")):
     if _stem.isdigit() and 103 <= int(_stem) <= 115:
         continue                                    # 歷屆已於上面載入
     questions += json.loads(_f.read_text(encoding="utf-8"))
+passages = {}
+for file in sorted(DATA.glob("passages_*.json")):
+    passages.update(json.loads(file.read_text(encoding="utf-8")))
+for q in questions:
+    web = q.get("web")
+    if web and web.get("passage_id") in passages:
+        q["web"] = {**web, "passage": passages[web["passage_id"]]}
+
 curr = json.loads((DATA / "curriculum_108.json").read_text(encoding="utf-8"))
 # 觀念補強單元（學習表現補強題庫，與歷屆試題分開維護；檔案不存在則為空）
 _concepts_file = DATA / "concepts.json"
@@ -135,6 +146,7 @@ header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
 .cfeedback{margin:8px 0 2px;font-weight:700}
 .topic{font-size:.85rem;color:var(--sub);margin-left:auto}
 .qimg{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+__QUESTION_CSS__
 .qacts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .pickbox{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.85rem;color:var(--sub)}
 .guide,.sol{margin-top:10px;border-radius:10px;padding:12px 14px;display:none}
@@ -369,6 +381,7 @@ window.addEventListener('load', function () { window.typesetMath(document.body);
 </div>
 <footer>會考題庫・由 Claude Code 產生｜題目版權屬臺師大心測中心，僅供教學使用</footer>
 <script id="quiz-tpl" type="application/octet-stream">__QUIZB64__</script>
+<script>__QUESTION_JS__</script>
 <script id="bank-data" type="application/json">__PAYLOAD__</script>
 <script>
 const DB = JSON.parse(document.getElementById('bank-data').textContent);
@@ -501,7 +514,9 @@ function filtered(){
     (!F.type.size || F.type.has(q.type)) &&
     (!numSet || numSet.has(q.num)) &&
     (!el('fExclDone').checked || (!doneIds.has(q.id) && !assignedIds.has(q.id))) &&
-    (!kw || (q.topic+q.solution+q.codes.join(',')+q.perf.join(',')+q.chapter+(q.trap||'')).includes(kw))
+    (!kw || [q.topic, q.solution, q.codes.join(','), q.perf.join(','), q.chapter, q.trap,
+             q.web?.stem, q.web?.passage?.stem, ...(q.web?.options || q.web?.parts || [])]
+             .some(value => String(value || '').includes(kw)))
   );
 }
 
@@ -547,7 +562,7 @@ function card(q){
       ${assignedIds.has(q.id)?badge('b-out','🖊 已出過','曾出在：'+(assignedIds.get(q.id).length?assignedIds.get(q.id).join('、'):'（未命名卷）')):''}
       <span class="topic">${q.topic}</span>
     </div>
-    <img class="qimg" loading="lazy" src="${q.img}" alt="${q.id} 題目" onerror="imgFail(this)">
+    ${questionContent(q)}
     <div class="qacts">
       <button class="btn btn-blue" onclick="nextStep('${q.id}', ${q.steps.length})">💡 逐步引導</button>
       <button class="btn btn-ghost" onclick="toggleSol('${q.id}')">📖 完整詳解</button>
@@ -682,7 +697,7 @@ function cardMini(q){
       ${badge('b-diff-'+q.difficulty, q.difficulty)}
       <span class="topic">${q.topic}</span>
     </div>
-    <img class="qimg" loading="lazy" src="${q.img}" alt="${q.id}" onerror="imgFail(this)">
+    ${questionContent(q)}
     <div class="qacts">
       <button class="btn btn-ghost" onclick="miniSol('${uid}')">📖 詳解</button>
       <label class="pickbox"><input type="checkbox" ${picked.has(q.id)?'checked':''} onchange="togglePick('${q.id}',this.checked)">選入補強卷</label>
@@ -745,7 +760,7 @@ function stuCard(q){
       ${badge('b-diff-'+q.difficulty, q.difficulty)}
       <span class="topic">${q.topic}</span>
     </div>
-    <img class="qimg" loading="lazy" src="${q.img}" onerror="imgFail(this)">
+    ${questionContent(q)}
     <div class="qacts">
       <button class="btn btn-blue" onclick="showRec('${q.id}','m','srec')">🎯 (a) 學習表現精熟練習</button>
       <button class="btn btn-blue" onclick="showRec('${q.id}','s','srec')">🔁 (b) 類題練習</button>
@@ -850,7 +865,7 @@ function analyze(){
         </div>
         <div class="hint" style="margin-bottom:6px">錯誤學生：${students.join('、')}</div>
         <div class="hint" style="margin-bottom:6px">此題學習表現：${q.perf.map(p=>`<b>${p}</b> ${CURR['學習表現'][p]||''}`).join('<br>')}</div>
-        <img class="qimg" loading="lazy" src="${q.img}" onerror="imgFail(this)">
+        ${questionContent(q)}
         <div class="qacts">
           <button class="btn btn-blue" onclick="showRec('${qid}','m')">🎯 (a) 學習表現精熟練習</button>
           <button class="btn btn-blue" onclick="showRec('${qid}','s')">🔁 (b) 類題練習</button>
@@ -909,6 +924,8 @@ async function doPrint(withSol){
   imgs.forEach(im=>{ im.loading='eager'; });
   await Promise.all(imgs.map(im=>im.decode ? im.decode().catch(()=>{}) : Promise.resolve()));
   document.body.classList.toggle('print-with-sol', withSol);
+  window.typesetMath(el('qlist'));
+  if(document.fonts) await document.fonts.ready;
   window.print();
   document.body.classList.remove('print-with-sol');
   if(!withSol){
@@ -941,7 +958,7 @@ async function exportQuiz(){
   const items = [];
   for(const q of list){
     let src = q.img;
-    if(!src.startsWith('data:')){
+    if(src && !src.startsWith('data:')){
       try{
         const b = await (await fetch(src)).blob();
         src = await new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(b); });
@@ -1330,14 +1347,7 @@ header h1{margin:0;font-size:1.18rem;letter-spacing:.01em}
 .qtitle{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .qtag{font-size:.72rem;color:var(--sub);font-weight:400}
 .qimg{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
-.qstem{margin:0 0 8px;white-space:pre-wrap}
-.qfigure{display:block;width:100%;max-width:25rem;margin:0 auto;border:0}
-.qoptions{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
-.qtablewrap{overflow-x:auto;margin:8px 0}
-.qtable{border-collapse:collapse;margin:0 auto;text-align:center}
-.qtable caption{padding:4px;font-weight:700}
-.qtable :is(th,td){border:1px solid #64748b;padding:6px clamp(5px,2vw,14px);white-space:nowrap}
-.qtable th{background:#f1f5f9}
+__QUESTION_CSS__
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opt{padding:18px 0;font-size:1.3rem;font-weight:800;text-align:center;border:2px solid var(--line);
      border-radius:14px;background:#fff;cursor:pointer;user-select:none;min-height:56px;transition:all .12s}
@@ -1476,6 +1486,7 @@ window.addEventListener('load', function () { window.typesetMath(document.body);
     <p class="hint" id="postStatus" style="margin-bottom:0"></p>
   </div>
 </div>
+<script>__QUESTION_JS__</script>
 <script id="qdata" type="application/json">__QUIZDATA__</script>
 <script>
 // ====== 收卷網址：由題庫「匯出線上試卷」時自動內嵌（Apps Script 網頁應用程式 URL 含 ?token=）======
@@ -1508,55 +1519,10 @@ document.getElementById('doneT').textContent = ITEMS.length;
 // 非歷屆來源（模擬卷）的題目標示：year 不是年份數字，需另給可讀名稱
 const SRCLBL = {HL1:'翰林模擬 110', HL2:'翰林模擬 111', HL112:'翰林模擬 112', HL113:'翰林模擬 113', HL110T3:'翰林模擬 110 第3次', HL111T3:'翰林模擬 111 第3次', HL112T2:'翰林模擬 112 第2次', HL113T3:'翰林模擬 113 第3次'};
 
-function questionImage(q, number){
-  return q.img
-    ? `<img class="qimg" src="${q.img}" alt="第${number}題">`
-    : '<p role="status">這一題暫時無法顯示。</p>';
-}
-
-function questionTable(table){
-  const {caption, headers, rows} = table;
-  if(typeof caption !== 'string' || !Array.isArray(headers) || !headers.length ||
-     !Array.isArray(rows) || !rows.length ||
-     !rows.every(row => Array.isArray(row) && row.length === headers.length)) return '';
-  return `<div class="qtablewrap"><table class="qtable">
-    <caption>${esc(caption)}</caption>
-    <thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>
-      ${cells.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
-  </table></div>`;
-}
-
-function questionContent(q, number){
-  const web = q.web;
-  if(q.type !== 'choice' || !web || typeof web.stem !== 'string' || !web.stem.trim() ||
-     !Array.isArray(web.options) || web.options.length !== 4 ||
-     !web.options.every(option => typeof option === 'string' && option.trim())){
-    return questionImage(q, number);
-  }
-  let visual = '';
-  if('svg' in web || 'figure_alt' in web){
-    if(typeof web.svg !== 'string' || !web.svg.startsWith('<svg ') ||
-       typeof web.figure_alt !== 'string' || !web.figure_alt.trim()) return questionImage(q, number);
-    const figure = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(web.svg);
-    const alt = esc(web.figure_alt).replace(/"/g, '&quot;');
-    visual = `<img class="qimg qfigure" src="${figure}" alt="${alt}">`;
-  }else if('table' in web){
-    visual = web.table && questionTable(web.table);
-    if(!visual) return questionImage(q, number);
-  }
-  return `<div class="qweb">
-    <p class="qstem">${esc(web.stem)}</p>
-    ${visual}
-    <ul class="qoptions">${web.options.map((option, i) =>
-      `<li>(${"ABCD"[i]}) ${esc(option)}</li>`).join('')}</ul>
-  </div>`;
-}
-
 document.getElementById('qwrap').innerHTML = ITEMS.map((q,i)=>`
   <div class="qcard" id="q-${q.id}">
     <div class="qtitle">第 ${i+1} 題 <span class="qtag">（${SRCLBL[q.year]||(q.year+'年會考')} ${q.type==='choice'?'第'+q.num+'題':'非選擇題'}）</span></div>
-    ${questionContent(q, i+1)}
+    ${questionContent(q, "第" + (i+1) + "題")}
     ${q.type==='choice'
       ? `<div class="opts">${['A','B','C','D'].map(o=>`<div class="opt" data-q="${q.id}" data-o="${o}" onclick="pick('${q.id}','${o}',this)">${o}</div>`).join('')}</div>`
       : `<div class="hwwrap" data-q="${q.id}">
@@ -1576,15 +1542,6 @@ document.getElementById('qwrap').innerHTML = ITEMS.map((q,i)=>`
            <input class="hwans" id="hwa-${q.id}" placeholder="最後答案（選填，例：(1) 9圈 (2) 第17週星期四）" oninput="essayAns('${q.id}',this.value)">
          </div>`}
   </div>`).join('');
-ITEMS.forEach((q, i) => {
-  const figure = document.getElementById('q-' + q.id).querySelector('.qfigure');
-  if(figure){
-    figure.addEventListener('error', () => {
-      if(q.img) figure.closest('.qweb').outerHTML = questionImage(q, i+1);
-      else figure.outerHTML = '<p role="status">附圖暫時無法顯示。</p>';
-    }, {once:true});
-  }
-});
 document.querySelectorAll('.hwcanvas').forEach(setupCanvas);
 
 function pick(id,o,elm){
@@ -2049,7 +2006,87 @@ function renderMyResult(rows, choice){
 </html>"""
 
 import base64 as _b64
-quiz_b64 = _b64.b64encode(QUIZ_TEMPLATE.encode("utf-8")).decode()
+TEMPLATE = TEMPLATE.replace("__QUESTION_JS__", QUESTION_CONTENT_JS).replace("__QUESTION_CSS__", QUESTION_CONTENT_CSS)
+QUIZ_TEMPLATE = QUIZ_TEMPLATE.replace("__QUESTION_JS__", QUESTION_CONTENT_JS).replace("__QUESTION_CSS__", QUESTION_CONTENT_CSS)
+quiz_b64 = _b64.b64encode(QUIZ_TEMPLATE.replace("__CUTOFFS__", cutoffs_json).encode("utf-8")).decode()
+
+def make_bank_preview(question_ids, title, out_path):
+    """以教師題庫的原介面產出獨立、未接收卷端點的題庫子集。"""
+    selected = set(question_ids)
+    items = [{**q, "img": ""} for q in questions if q["id"] in selected]
+    data = json.dumps({"questions": items, "curriculum": curr}, ensure_ascii=False)
+    page = (TEMPLATE.replace("__PAYLOAD__", data.replace("</", "<\\/"))
+            .replace("__QUIZB64__", quiz_b64).replace("__SUBMIT_URL__", "")
+            .replace("國中會考數學歷屆試題題庫（103–115）", escape_html(title))
+            .replace("國中教育會考數學歷屆試題題庫（103–115 年）", escape_html(title))
+            .replace("｜每題含 108 課綱學習內容／學習表現標記、冊別章節、逐步解題引導與詳解｜資料來源：國中教育會考網站（臺師大心測中心）",
+                     "｜自編題排版試作，可勾選、列印或匯出線上卷。"))
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_path).write_text(page, encoding="utf-8")
+
+
+def make_print_quiz(question_ids, title, out_path, include_fallback_image=True):
+    """使用同一份題目資料排出可列印、可在瀏覽器另存 PDF 的試卷。"""
+    index = {q["id"]: q for q in questions}
+    items = []
+    for qid in question_ids:
+        q = index[qid]
+        item = {key: q[key] for key in ("id", "type", "web") if key in q}
+        if include_fallback_image or not q.get("web"):
+            item["img"] = "data:image/png;base64," + _b64.b64encode((BASE / q["img"]).read_bytes()).decode()
+        items.append(item)
+    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    # 沿用學生卷的數學式資源及初始化，印前等待字型與 SVG。
+    start = QUIZ_TEMPLATE.index("<!-- KaTeX")
+    math_assets = QUIZ_TEMPLATE[start:QUIZ_TEMPLATE.index("</head>", start)]
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text((PRINT_QUIZ_TEMPLATE
+                     .replace("__TITLE__", escape_html(title))
+                     .replace("__QUESTION_CSS__", QUESTION_CONTENT_CSS)
+                     .replace("__MATH_ASSETS__", math_assets)
+                     .replace("__QUESTION_JS__", QUESTION_CONTENT_JS)
+                     .replace("__PRINT_DATA__", data)), encoding="utf-8")
+
+
+PRINT_QUIZ_TEMPLATE = r"""<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+body{--line:#bbb;max-width:45rem;margin:1rem auto;padding:0 1rem;line-height:1.55}
+.qcard{margin:1rem 0;break-inside:avoid;border-bottom:1px solid var(--line)}
+.qimg{max-width:100%}.qnumber{margin:.5rem 0}.answer-space{min-height:6rem;border:1px solid var(--line);margin:.7rem 0}
+@media print {button{display:none}body{max-width:none}.qcard{padding:.4rem 0}}
+__QUESTION_CSS__
+</style>
+__MATH_ASSETS__
+</head>
+<body>
+<h1>__TITLE__</h1>
+<button type="button" id="print">列印／另存 PDF</button>
+<main id="questions"></main>
+<script>__QUESTION_JS__</script>
+<script id="print-data" type="application/json">__PRINT_DATA__</script>
+<script>
+const items = JSON.parse(document.getElementById('print-data').textContent);
+const questions = document.getElementById('questions');
+questions.innerHTML = items.map((q,i) => `<section class="qcard"><h2 class="qnumber">第 ${i+1} 題</h2>
+  ${questionContent(q, '第 ' + (i+1) + ' 題')}
+  ${q.type === 'essay' ? '<div class="answer-space" aria-label="作答區"></div>' : ''}</section>`).join('');
+document.getElementById('print').onclick = async () => {
+  window.typesetMath(questions);
+  await document.fonts.ready;
+  const images = [...questions.querySelectorAll('img')];
+  images.forEach(image => { image.loading = 'eager'; });
+  await Promise.all(images.map(image => image.decode().catch(() => {})));
+  window.print();
+};
+</script>
+</body>
+</html>"""
 
 html = (TEMPLATE.replace("__PAYLOAD__", payload.replace("</", "<\\/"))
         .replace("__QUIZB64__", quiz_b64).replace("__SUBMIT_URL__", _CFG_SUBMIT_URL()))
@@ -2076,7 +2113,7 @@ print("written", out2, f"{out2.stat().st_size/1024/1024:.1f} MB")
 
 
 def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_cls="",
-              include_fallback_image=True):
+              include_fallback_image=True, print_html=""):
     """由 Python 端直接產生線上試卷（與網頁匯出功能同一模板）
     print_pdf：紙本作答卷 PDF 的相對路徑（放同一部署資料夾），空字串＝不顯示下載鈕
     include_fallback_image：可省略已有網頁內容的題目所用的整題備援圖。"""
@@ -2100,8 +2137,11 @@ def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_
             }, ensure_ascii=False).encode("utf-8")).decode(),
         })
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
-    pdf_html = (f'<a class="printpdf" href="{print_pdf}" download>🖨 下載紙本作答卷（PDF，可印出來寫再拍照上傳）</a>'
-                if print_pdf else "")
+    pdf_html = ""
+    if print_html:
+        pdf_html = f'<a class="printpdf" href="{escape_html(print_html, quote=True)}">開啟紙本作答卷（可另存 PDF）</a>'
+    if print_pdf:
+        pdf_html += f'<a class="printpdf" href="{escape_html(print_pdf, quote=True)}" download>🖨 下載紙本作答卷（PDF，可印出來寫再拍照上傳）</a>'
     html = (QUIZ_TEMPLATE.replace("__TITLE__", title)
             .replace("__SUBMITURL__", submit_url)
             .replace("__PRINTPDF__", pdf_html)

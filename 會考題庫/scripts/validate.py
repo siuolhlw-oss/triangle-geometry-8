@@ -2,6 +2,7 @@
 """驗證題庫資料：JSON 可解析、題數、答案與官方一致、圖片存在、課綱代碼有效"""
 import json
 import sys
+from xml.etree import ElementTree
 
 sys.stdout.reconfigure(encoding="utf-8")
 from pathlib import Path
@@ -17,6 +18,45 @@ content_codes = set(curr["學習內容"])
 expected_counts = {103: 29, 104: 27, 105: 27, 106: 28, 107: 28, 108: 28,
                    109: 28, 110: 28, 111: 27, 112: 27, 113: 27, 114: 27, 115: 27}
 errors = []
+passages = {}
+
+
+def valid_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_block(block, label):
+    if not isinstance(block, dict) or not valid_text(block.get("stem")):
+        errors.append(f"{label}: 網頁題幹不得空白")
+        return False
+    if "table" in block:
+        table = block["table"]
+        if (not isinstance(table, dict) or not isinstance(table.get("headers"), list)
+                or not table["headers"] or not isinstance(table.get("rows"), list)
+                or not table["rows"] or any(not isinstance(row, list) or len(row) != len(table["headers"])
+                                            for row in table["rows"])):
+            errors.append(f"{label}: 表格的表頭與資料列欄數不符")
+    if "svg" in block or "figure_alt" in block:
+        svg = block.get("svg")
+        try:
+            if not valid_text(svg) or not svg.startswith("<svg "):
+                raise ValueError("缺少 SVG")
+            root = ElementTree.fromstring(svg)
+            if (root.tag != "{http://www.w3.org/2000/svg}svg" or not root.get("viewBox")
+                    or not valid_text(block.get("figure_alt"))):
+                raise ValueError("缺少 viewBox 或附圖替代文字")
+        except (ValueError, ElementTree.ParseError) as exc:
+            errors.append(f"{label}: 附圖無效：{exc}")
+    return True
+
+
+for path in sorted(DATA.glob("passages_*.json")):
+    for passage_id, block in json.loads(path.read_text(encoding="utf-8")).items():
+        if passage_id in passages:
+            errors.append(f"{passage_id}: 共用題幹 ID 重複")
+        validate_block(block, passage_id)
+        passages[passage_id] = block
+
 total = 0
 all_q = []
 seen_ids = set()
@@ -61,6 +101,15 @@ for f in files:
             errors.append(f"{q['id']}: 答案為空")
         if q["type"] == "choice" and answer not in ("A", "B", "C", "D"):
             errors.append(f"{q['id']}: 選擇答案必須是 A/B/C/D")
+        if "web" in q and validate_block(q["web"], q["id"]):
+            web = q["web"]
+            choices = q["type"] == "choice"
+            parts = web.get("options" if choices else "parts")
+            if (not isinstance(parts, list) or not all(valid_text(part) for part in parts)
+                    or (choices and len(parts) != 4)):
+                errors.append(f"{q['id']}: 選項或非選小題格式不符")
+            if "passage_id" in web and (not valid_text(web["passage_id"]) or web["passage_id"] not in passages):
+                errors.append(f"{q['id']}: 找不到共用題幹")
         valid.append(q)
     source_count = len(qs)
     qs = valid
