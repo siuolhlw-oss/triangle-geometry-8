@@ -950,7 +950,7 @@ async function exportQuiz(){
         return;
       }
     }
-    items.push({id:q.id, year:q.year, num:q.num, type:q.type, img:src,
+    items.push({id:q.id, year:q.year, num:q.num, type:q.type, img:src, web:q.web,
                 k: q.type==='choice' ? btoa(q.answer+'|'+q.id) : '',
                 // e：交卷後訂正用（正解＋詳解＋逐步引導＋易錯提醒），base64 以免直接被看到
                 e: btoa(unescape(encodeURIComponent(JSON.stringify({
@@ -1330,6 +1330,9 @@ header h1{margin:0;font-size:1.18rem;letter-spacing:.01em}
 .qtitle{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .qtag{font-size:.72rem;color:var(--sub);font-weight:400}
 .qimg{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.qstem{margin:0 0 8px;white-space:pre-wrap}
+.qfigure{display:block;width:100%;max-width:25rem;margin:0 auto;border:0}
+.qoptions{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opt{padding:18px 0;font-size:1.3rem;font-weight:800;text-align:center;border:2px solid var(--line);
      border-radius:14px;background:#fff;cursor:pointer;user-select:none;min-height:56px;transition:all .12s}
@@ -1500,10 +1503,33 @@ document.getElementById('doneT').textContent = ITEMS.length;
 // 非歷屆來源（模擬卷）的題目標示：year 不是年份數字，需另給可讀名稱
 const SRCLBL = {HL1:'翰林模擬 110', HL2:'翰林模擬 111', HL112:'翰林模擬 112', HL113:'翰林模擬 113', HL110T3:'翰林模擬 110 第3次', HL111T3:'翰林模擬 111 第3次', HL112T2:'翰林模擬 112 第2次', HL113T3:'翰林模擬 113 第3次'};
 
+function questionImage(q, number){
+  return `<img class="qimg" src="${q.img}" alt="第${number}題">`;
+}
+
+function questionContent(q, number){
+  const web = q.web;
+  if(q.type !== 'choice' || !web || typeof web.stem !== 'string' || !web.stem.trim() ||
+     !Array.isArray(web.options) || web.options.length !== 4 ||
+     !web.options.every(option => typeof option === 'string' && option.trim()) ||
+     typeof web.svg !== 'string' || !web.svg.startsWith('<svg ') ||
+     typeof web.figure_alt !== 'string' || !web.figure_alt.trim()){
+    return questionImage(q, number);
+  }
+  const figure = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(web.svg);
+  const alt = esc(web.figure_alt).replace(/"/g, '&quot;');
+  return `<div class="qweb">
+    <p class="qstem">${esc(web.stem)}</p>
+    <img class="qimg qfigure" src="${figure}" alt="${alt}">
+    <ul class="qoptions">${web.options.map((option, i) =>
+      `<li>(${"ABCD"[i]}) ${esc(option)}</li>`).join('')}</ul>
+  </div>`;
+}
+
 document.getElementById('qwrap').innerHTML = ITEMS.map((q,i)=>`
   <div class="qcard" id="q-${q.id}">
     <div class="qtitle">第 ${i+1} 題 <span class="qtag">（${SRCLBL[q.year]||(q.year+'年會考')} ${q.type==='choice'?'第'+q.num+'題':'非選擇題'}）</span></div>
-    <img class="qimg" src="${q.img}" alt="第${i+1}題">
+    ${questionContent(q, i+1)}
     ${q.type==='choice'
       ? `<div class="opts">${['A','B','C','D'].map(o=>`<div class="opt" data-q="${q.id}" data-o="${o}" onclick="pick('${q.id}','${o}',this)">${o}</div>`).join('')}</div>`
       : `<div class="hwwrap" data-q="${q.id}">
@@ -1523,6 +1549,14 @@ document.getElementById('qwrap').innerHTML = ITEMS.map((q,i)=>`
            <input class="hwans" id="hwa-${q.id}" placeholder="最後答案（選填，例：(1) 9圈 (2) 第17週星期四）" oninput="essayAns('${q.id}',this.value)">
          </div>`}
   </div>`).join('');
+ITEMS.forEach((q, i) => {
+  const figure = document.getElementById('q-' + q.id).querySelector('.qfigure');
+  if(figure){
+    figure.addEventListener('error', () => {
+      figure.closest('.qweb').outerHTML = questionImage(q, i+1);
+    }, {once:true});
+  }
+});
 document.querySelectorAll('.hwcanvas').forEach(setupCanvas);
 
 function pick(id,o,elm){
@@ -2024,6 +2058,7 @@ def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_
         items.append({
             "id": q["id"], "year": q["year"], "num": q["num"], "type": q["type"],
             "img": "data:image/png;base64," + b64,
+            **({"web": q["web"]} if "web" in q else {}),
             "k": base64.b64encode(f"{q['answer']}|{q['id']}".encode()).decode() if q["type"] == "choice" else "",
             # e：交卷後訂正用（正解＋詳解＋逐步引導＋易錯提醒）
             "e": base64.b64encode(json.dumps({
