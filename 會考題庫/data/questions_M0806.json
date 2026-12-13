@@ -73,11 +73,22 @@
   "web": {
    "stem": "已知甲袋中有三顆球，上面分別標記 5、6、7；乙袋中有三顆球，上面分別標記 7、8、9。阿翰打算從甲袋、乙袋中各抽出一顆球，若每袋中每顆球被抽出的機會相等，則抽出的兩顆球上的數字總和為多少的機率最大？",
    "options": [
-    "12",
-    "13",
-    "14",
-    "16"
+    "$12$",
+    "$13$",
+    "$14$",
+    "$16$"
    ]
+  },
+  "web_review": {
+   "answer": "C",
+   "solution": "兩袋各抽一顆共有 $3\\times 3 = 9$ 種等可能結果。列出所有和：最小 12 有 1 種，13 有 2 種，14 有 3 種，之後又遞減。故總和為 14 的機率最大$(\\frac{3}{9})$。",
+   "steps": [
+    "所有結果共 $3\\times 3 = 9$ 種，且每種機會相等",
+    "把 9 種和列成表，數每個和出現幾次",
+    "和 $12:1$ 種；和 $13:2$ 種；和 $14:3$ 種",
+    "出現次數最多的和是 14，機率 $\\frac{3}{9}$ 最大"
+   ],
+   "trap": "機率大小看的是「出現次數」，不是數字本身的大小。"
   }
  },
  {
@@ -146,13 +157,24 @@
    }
   },
   "web": {
-   "stem": "若 $\\sqrt{52}$ 的最簡根式為 a$\\sqrt{b}$（其中 a、b 為正整數且 b 為最小），則 a ＋ b 之值為何？",
+   "stem": "若 $\\sqrt{52}$ 的最簡根式為 $a\\sqrt{b}$（其中 $a$、$b$ 為正整數且 $b$ 為最小），則 $a+b$ 之值為何？",
    "options": [
-    "2",
-    "11",
-    "13",
-    "15"
+    "$2$",
+    "$11$",
+    "$13$",
+    "$15$"
    ]
+  },
+  "web_review": {
+   "answer": "D",
+   "solution": "$52 = 2^{2}\\times 13$，故 $\\sqrt{52} = 2\\sqrt{13}$，其中 13 已不含平方因數，是最簡根式。所以 $a = 2$、$b = 13$，$a + b = 15$。",
+   "steps": [
+    "把 52 分解成「平方數 × 其餘」：$52 = 2^{2}\\times 13$",
+    "開根號時平方數可以移到根號外：$\\sqrt{52} = 2\\sqrt{13}$",
+    "檢查 13 不再含有平方因數 → 已是最簡根式",
+    "$2 + 13 = 15$"
+   ],
+   "trap": "「最簡」的意思是根號內不能再有平方因數；沒化到底就相加，答案會偏大。"
   }
  },
  {
@@ -237,7 +259,7 @@
    "table": {
     "caption": "表(一) （單位：公斤）",
     "headers": [
-     "",
+     "重量／品質",
      "良級",
      "優級",
      "特級",
@@ -275,11 +297,22 @@
     ]
    },
    "options": [
-    "630",
-    "750",
-    "810",
-    "1100"
+    "$630$",
+    "$750$",
+    "$810$",
+    "$1100$"
    ]
+  },
+  "web_review": {
+   "answer": "C",
+   "solution": "總重量 1260 公斤。扣掉「大果」整列 350、扣掉「良級」整行 160，但「大果且良級」這一格 60 被扣了兩次，要加回來一次。故 $1260 - 350 - 160 + 60 = 810$ 公斤。",
+   "steps": [
+    "先讀出總計 1260 公斤",
+    "大果整列合計 350、良級整行合計 160",
+    "兩者重疊的格子（大果且良級）是 60，被重複扣掉",
+    "$1260 - 350 - 160 + 60 = 810$"
+   ],
+   "trap": "「$A$ 或 $B$」要用排容：扣了兩塊之後，重疊的那一格必須加回來一次。"
   }
  },
  {
@@ -347,15 +380,26 @@
    }
   },
   "web": {
-   "stem": "如圖，△ABC 中，∠A = 39°，∠B = 53°，求 ∠ACB 的度數為何？",
+   "stem": "如圖，$\\triangle ABC$ 中，$\\angle A=39^\\circ$，$\\angle B=53^\\circ$，求 $\\angle ACB$ 的度數為何？",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"300\" viewBox=\"0 0 360 300\" font-family=\"Microsoft JhengHei, PMingLiU, Noto Sans CJK TC, sans-serif\">\n  <rect width=\"360\" height=\"300\" fill=\"white\"/>\n  <line x1=\"68\" y1=\"250.211\" x2=\"292\" y2=\"262\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"292\" y1=\"262\" x2=\"225.979\" y2=\"38\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"225.979\" y1=\"38\" x2=\"68\" y2=\"250.211\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M 83.978 251.051 A 16 16 0 0 0 77.554 237.376\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.3\"/>\n  <path d=\"M 287.477 246.653 A 16 16 0 0 0 276.022 261.159\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.3\"/>\n  <path d=\"M 286.063 241.857 A 21 21 0 0 0 271.029 260.896\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.3\"/>\n  <circle cx=\"68\" cy=\"250.211\" r=\"2.5\" fill=\"#222\"/>\n  <circle cx=\"292\" cy=\"262\" r=\"2.5\" fill=\"#222\"/>\n  <circle cx=\"225.979\" cy=\"38\" r=\"2.5\" fill=\"#222\"/>\n  <text x=\"50.29\" y=\"259.503\" font-size=\"13\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">A</text>\n  <text x=\"307.518\" y=\"274.617\" font-size=\"13\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">B</text>\n  <text x=\"230.104\" y=\"18.43\" font-size=\"13\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">C</text>\n</svg>",
    "figure_alt": "題目附圖",
    "options": [
-    "39",
-    "88",
-    "92",
-    "194"
+    "$39$",
+    "$88$",
+    "$92$",
+    "$194$"
    ]
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "三角形內角和為 $180^\\circ$，故 $\\angle ACB = 180^\\circ - \\angle A - \\angle B = 180^\\circ - 39^\\circ - 53^\\circ = 88^\\circ$。（若把 $BC$ 延長到 $D$，則外角 $\\angle ACD = 39^\\circ + 53^\\circ = 92^\\circ$，與 $\\angle ACB$ 互補。）",
+   "steps": [
+    "三角形內角和 $=180^\\circ$",
+    "$\\angle ACB = 180^\\circ - \\angle A - \\angle B$",
+    " $=180^\\circ - 39^\\circ - 53^\\circ = 88^\\circ$",
+    "延伸：外角 $\\angle ACD = \\angle A + \\angle B = 92^\\circ$，剛好與 $88^\\circ$ 互補"
+   ],
+   "trap": "內角 $\\angle ACB$ 與外角 $\\angle ACD$ 相加才是 $180^\\circ$，別把外角當成答案。"
   }
  },
  {
@@ -436,6 +480,17 @@
     "$1.7\\times 10^{8}$ 個",
     "$1.7\\times 10^{9}$ 個"
    ]
+  },
+  "web_review": {
+   "answer": "A",
+   "solution": "甲的面積最小，數量必須比乙、丙、丁都少。三者中最少的是乙：$1.2\\times 10^{7}$。$1.7\\times 10^{7}$ 因 $1.7 > 1.2$ 反而比乙多；只有 $1.7\\times 10^{6}$ 比乙少。故選 $1.7\\times 10^{6}$ 個。",
+   "steps": [
+    "甲最小 → 數量要比乙、丙、丁都少",
+    "三者中最少的是乙：$1.2\\times 10^{7}$",
+    "科學記號比大小：先比 10 的次方，次方相同才比係數",
+    "$1.7 > 1.2$，所以同次方時 $1.7\\times 10^{7}$ 比乙多 → 只能選次方更小的"
+   ],
+   "trap": "同一個次方時才比係數；係數大不代表整個數大，次方才是關鍵。"
   }
  },
  {
@@ -511,11 +566,22 @@
    "svg": "<svg xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"388.8pt\" height=\"223.2pt\" viewBox=\"0 0 388.8 223.2\" xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">\n <metadata>\n  <rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://creativecommons.org/ns#\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n   <cc:Work>\n    <dc:type rdf:resource=\"http://purl.org/dc/dcmitype/StillImage\"/>\n    <dc:date>2026-12-13T16:05:19.584682</dc:date>\n    <dc:format>image/svg+xml</dc:format>\n    <dc:creator>\n     <cc:Agent>\n      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>\n     </cc:Agent>\n    </dc:creator>\n   </cc:Work>\n  </rdf:RDF>\n </metadata>\n <defs>\n  <style type=\"text/css\">*{stroke-linejoin: round; stroke-linecap: butt}</style>\n </defs>\n <g id=\"figure_1\">\n  <g id=\"patch_1\">\n   <path d=\"M 0 223.2 \nL 388.8 223.2 \nL 388.8 0 \nL 0 0 \nz\n\" style=\"fill: #ffffff\"/>\n  </g>\n  <g id=\"axes_1\">\n   <g id=\"patch_2\">\n    <path d=\"M 49.472727 195.4 \nL 378 195.4 \nL 378 27.481641 \nL 49.472727 27.481641 \nz\n\" style=\"fill: #ffffff\"/>\n   </g>\n   <g id=\"patch_3\">\n    <path d=\"M 64.405785 195.4 \nL 115.557696 195.4 \nL 115.557696 67.462202 \nL 64.405785 67.462202 \nz\n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: #94a3b8; stroke: #334155; stroke-linejoin: miter\"/>\n   </g>\n   <g id=\"patch_4\">\n    <path d=\"M 146.908867 195.4 \nL 198.060778 195.4 \nL 198.060778 64.263757 \nL 146.908867 64.263757 \nz\n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: #94a3b8; stroke: #334155; stroke-linejoin: miter\"/>\n   </g>\n   <g id=\"patch_5\">\n    <path d=\"M 229.411949 195.4 \nL 280.56386 195.4 \nL 280.56386 48.271533 \nL 229.411949 48.271533 \nz\n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: #94a3b8; stroke: #334155; stroke-linejoin: miter\"/>\n   </g>\n   <g id=\"patch_6\">\n    <path d=\"M 311.915031 195.4 \nL 363.066942 195.4 \nL 363.066942 35.477753 \nL 311.915031 35.477753 \nz\n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: #94a3b8; stroke: #334155; stroke-linejoin: miter\"/>\n   </g>\n   <g id=\"matplotlib.axis_1\">\n    <g id=\"xtick_1\">\n     <g id=\"line2d_1\">\n      <defs>\n       <path id=\"mde1f933d33\" d=\"M 0 0 \nL 0 3.5 \n\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </defs>\n      <g>\n       <use xlink:href=\"#mde1f933d33\" x=\"89.981741\" y=\"195.4\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_1\">\n      <!-- 第一季 -->\n      <g transform=\"translate(74.981741 211.301367) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-4b13\" d=\"M 3225 4469 \nL 1338 4469 \nQ 950 4006 691 3763 \nL 409 3956 \nQ 1169 4659 1509 5325 \nL 1825 5203 \nQ 1719 4991 1563 4775 \nL 3225 4775 \nL 3225 4469 \nz\nM 6034 4469 \nL 3981 4469 \nQ 3691 4134 3291 3775 \nL 3003 3981 \nQ 3716 4541 4147 5294 \nL 4459 5172 \nQ 4363 4981 4206 4775 \nL 6034 4775 \nL 6034 4469 \nz\nM 2503 3872 \nL 2188 3738 \nQ 2031 4013 1813 4238 \nL 2119 4384 \nQ 2356 4122 2503 3872 \nz\nM 5147 3809 \nL 4825 3700 \nQ 4684 3988 4459 4225 \nL 4775 4353 \nQ 5031 4059 5147 3809 \nz\nM 5759 1716 \nQ 5759 1409 5692 881 \nQ 5625 353 5509 242 \nQ 5394 131 5300 92 \nQ 5206 53 4778 53 \nQ 4497 53 4206 72 \nL 4084 403 \nQ 4331 372 5056 372 \nQ 5266 372 5331 617 \nQ 5397 863 5422 1409 \nL 3413 1409 \nL 3413 -319 \nL 3091 -319 \nL 3091 1275 \nQ 2144 344 575 -147 \nL 409 147 \nQ 1950 622 2759 1409 \nL 781 1409 \nL 1044 2619 \nL 3091 2619 \nL 3091 3206 \nL 722 3206 \nL 722 3506 \nL 5556 3506 \nL 5556 2309 \nL 3413 2309 \nL 3413 1716 \nL 5759 1716 \nz\nM 5228 2619 \nL 5228 3206 \nL 3413 3206 \nL 3413 2619 \nL 5228 2619 \nz\nM 3091 1716 \nL 3091 2309 \nL 1319 2309 \nL 1197 1716 \nL 3091 1716 \nz\n\" transform=\"scale(0.015625)\"/>\n        <path id=\"MicrosoftJhengHeiRegular-1de7\" d=\"M 5997 2419 \nL 453 2419 \nL 453 2778 \nL 5997 2778 \nL 5997 2419 \nz\n\" transform=\"scale(0.015625)\"/>\n        <path id=\"MicrosoftJhengHeiRegular-2b4a\" d=\"M 5997 2613 \nL 5825 2328 \nQ 4703 3041 3397 3500 \nL 3397 2625 \nL 4628 2625 \nL 4628 2309 \nQ 3953 1797 3406 1497 \nL 3406 1319 \nL 5925 1319 \nL 5925 991 \nL 3406 991 \nL 3406 97 \nQ 3406 -44 3304 -169 \nQ 3203 -294 3015 -306 \nQ 2828 -319 2553 -319 \nQ 2400 -319 2266 -313 \nL 2125 25 \nQ 2363 3 2616 3 \nQ 2966 3 3028 47 \nQ 3091 91 3091 184 \nL 3091 991 \nL 544 991 \nL 544 1319 \nL 3091 1319 \nL 3091 1697 \nQ 3644 2006 4091 2309 \nL 1678 2309 \nL 1678 2625 \nL 3084 2625 \nL 3084 3559 \nQ 1988 2738 594 2328 \nL 434 2631 \nQ 1706 2938 2828 3744 \nL 481 3744 \nL 481 4050 \nL 3084 4050 \nL 3084 4653 \nQ 2141 4588 1141 4609 \nL 1031 4922 \nQ 1350 4913 1656 4913 \nQ 3663 4913 5253 5275 \nL 5388 4991 \nQ 4481 4784 3397 4691 \nL 3397 4050 \nL 5978 4050 \nL 5978 3744 \nL 3597 3744 \nQ 4991 3216 5997 2613 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-4b13\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-1de7\" transform=\"translate(100 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-2b4a\" transform=\"translate(200 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"xtick_2\">\n     <g id=\"line2d_2\">\n      <g>\n       <use xlink:href=\"#mde1f933d33\" x=\"172.484823\" y=\"195.4\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_2\">\n      <!-- 第二季 -->\n      <g transform=\"translate(157.484823 211.301367) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-1e73\" d=\"M 5563 4653 \nL 891 4653 \nL 891 5006 \nL 5563 5006 \nL 5563 4653 \nz\nM 6016 -31 \nL 441 -31 \nL 441 306 \nL 6016 306 \nL 6016 -31 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-4b13\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-1e73\" transform=\"translate(100 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-2b4a\" transform=\"translate(200 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"xtick_3\">\n     <g id=\"line2d_3\">\n      <g>\n       <use xlink:href=\"#mde1f933d33\" x=\"254.987905\" y=\"195.4\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_3\">\n      <!-- 第三季 -->\n      <g transform=\"translate(239.987905 211.301367) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-1df0\" d=\"M 5678 4781 \nL 769 4781 \nL 769 5131 \nL 5678 5131 \nL 5678 4781 \nz\nM 5416 2394 \nL 1038 2394 \nL 1038 2759 \nL 5416 2759 \nL 5416 2394 \nz\nM 6003 -184 \nL 453 -184 \nL 453 166 \nL 6003 166 \nL 6003 -184 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-4b13\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-1df0\" transform=\"translate(100 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-2b4a\" transform=\"translate(200 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"xtick_4\">\n     <g id=\"line2d_4\">\n      <g>\n       <use xlink:href=\"#mde1f933d33\" x=\"337.490987\" y=\"195.4\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_4\">\n      <!-- 第四季 -->\n      <g transform=\"translate(322.490987 211.301367) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-26c2\" d=\"M 5684 -313 \nL 5338 -313 \nL 5338 116 \nL 1106 116 \nL 1106 -325 \nL 775 -325 \nL 775 5106 \nL 5684 5106 \nL 5684 -313 \nz\nM 5338 453 \nL 5338 4775 \nL 4097 4775 \nL 4097 2194 \nQ 4097 2075 4238 2075 \nL 5081 2075 \nL 5081 1728 \nL 4191 1728 \nQ 4000 1728 3878 1856 \nQ 3756 1984 3756 2188 \nL 3756 4775 \nL 2700 4775 \nL 2700 3884 \nQ 2700 2913 2445 2283 \nQ 2191 1653 1638 1147 \nL 1350 1363 \nQ 1859 1813 2107 2389 \nQ 2356 2966 2356 3841 \nL 2356 4775 \nL 1106 4775 \nL 1106 453 \nL 5338 453 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-4b13\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-26c2\" transform=\"translate(100 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-2b4a\" transform=\"translate(200 0)\"/>\n      </g>\n     </g>\n    </g>\n   </g>\n   <g id=\"matplotlib.axis_2\">\n    <g id=\"ytick_1\">\n     <g id=\"line2d_5\">\n      <path d=\"M 49.472727 195.4 \nL 378 195.4 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_6\">\n      <defs>\n       <path id=\"m63977c22c4\" d=\"M 0 0 \nL -3.5 0 \n\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </defs>\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"195.4\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_5\">\n      <!-- 0 -->\n      <g transform=\"translate(36.677415 199.850684) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-13\" d=\"M 294 2322 \nQ 294 3603 711 4262 \nQ 1128 4922 1916 4922 \nQ 3425 4922 3425 2441 \nQ 3425 1234 3011 576 \nQ 2597 -81 1806 -81 \nQ 1069 -81 681 550 \nQ 294 1181 294 2322 \nz\nM 825 2350 \nQ 825 363 1863 363 \nQ 2891 363 2891 2378 \nQ 2891 4475 1888 4475 \nQ 825 4475 825 2350 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"ytick_2\">\n     <g id=\"line2d_7\">\n      <path d=\"M 49.472727 163.415551 \nL 378 163.415551 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_8\">\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"163.415551\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_6\">\n      <!-- 100 -->\n      <g transform=\"translate(25.08679 167.866234) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-14\" d=\"M 3313 0 \nL 594 0 \nL 594 466 \nL 1694 466 \nL 1694 4272 \nL 566 3931 \nL 566 4434 \nL 2216 4950 \nL 2216 466 \nL 3313 466 \nL 3313 0 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-14\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"ytick_3\">\n     <g id=\"line2d_9\">\n      <path d=\"M 49.472727 131.431101 \nL 378 131.431101 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_10\">\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"131.431101\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_7\">\n      <!-- 200 -->\n      <g transform=\"translate(25.08679 135.881785) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-15\" d=\"M 3219 0 \nL 322 0 \nL 322 472 \nL 1731 1891 \nQ 2431 2597 2592 2914 \nQ 2753 3231 2753 3588 \nQ 2753 4016 2511 4247 \nQ 2269 4478 1816 4478 \nQ 1169 4478 572 3919 \nL 572 4475 \nQ 1131 4922 1884 4922 \nQ 2509 4922 2886 4575 \nQ 3263 4228 3263 3634 \nQ 3263 3178 3014 2736 \nQ 2766 2294 2075 1603 \nL 947 488 \nL 947 475 \nL 3219 475 \nL 3219 0 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-15\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"ytick_4\">\n     <g id=\"line2d_11\">\n      <path d=\"M 49.472727 99.446652 \nL 378 99.446652 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_12\">\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"99.446652\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_8\">\n      <!-- 300 -->\n      <g transform=\"translate(25.08679 103.897335) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-16\" d=\"M 438 756 \nQ 934 363 1556 363 \nQ 2056 363 2370 616 \nQ 2684 869 2684 1313 \nQ 2684 2281 1319 2281 \nL 919 2281 \nL 919 2728 \nL 1300 2728 \nQ 2513 2728 2513 3634 \nQ 2513 4475 1588 4475 \nQ 1075 4475 625 4122 \nL 625 4644 \nQ 1088 4922 1719 4922 \nQ 2294 4922 2670 4606 \nQ 3047 4291 3047 3769 \nQ 3047 2819 2075 2538 \nL 2075 2525 \nQ 2591 2481 2905 2162 \nQ 3219 1844 3219 1369 \nQ 3219 706 2742 312 \nQ 2266 -81 1525 -81 \nQ 844 -81 438 178 \nL 438 756 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-16\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"ytick_5\">\n     <g id=\"line2d_13\">\n      <path d=\"M 49.472727 67.462202 \nL 378 67.462202 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_14\">\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"67.462202\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_9\">\n      <!-- 400 -->\n      <g transform=\"translate(25.08679 71.912886) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-17\" d=\"M 3472 1300 \nL 2847 1300 \nL 2847 0 \nL 2328 0 \nL 2328 1300 \nL 41 1300 \nL 41 1644 \nL 2203 4841 \nL 2847 4841 \nL 2847 1731 \nL 3472 1731 \nL 3472 1300 \nz\nM 2328 1731 \nL 2328 3863 \nQ 2328 4084 2341 4366 \nL 2328 4366 \nQ 2303 4297 2144 3994 \nL 622 1731 \nL 2328 1731 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-17\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"ytick_6\">\n     <g id=\"line2d_15\">\n      <path d=\"M 49.472727 35.477753 \nL 378 35.477753 \n\" clip-path=\"url(#p8e4a4746d6)\" style=\"fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square\"/>\n     </g>\n     <g id=\"line2d_16\">\n      <g>\n       <use xlink:href=\"#m63977c22c4\" x=\"49.472727\" y=\"35.477753\" style=\"stroke: #000000; stroke-width: 0.8\"/>\n      </g>\n     </g>\n     <g id=\"text_10\">\n      <!-- 500 -->\n      <g transform=\"translate(25.08679 39.928437) scale(0.1 -0.1)\">\n       <defs>\n        <path id=\"MicrosoftJhengHeiRegular-18\" d=\"M 553 684 \nQ 1047 363 1559 363 \nQ 2072 363 2394 658 \nQ 2716 953 2716 1441 \nQ 2716 1931 2394 2200 \nQ 2072 2469 1466 2469 \nQ 1275 2469 706 2431 \nL 706 4841 \nL 3025 4841 \nL 3025 4366 \nL 1203 4366 \nL 1203 2916 \nQ 1475 2931 1616 2931 \nQ 2378 2931 2811 2548 \nQ 3244 2166 3244 1472 \nQ 3244 750 2775 334 \nQ 2306 -81 1544 -81 \nQ 875 -81 553 119 \nL 553 684 \nz\n\" transform=\"scale(0.015625)\"/>\n       </defs>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-18\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n       <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n      </g>\n     </g>\n    </g>\n    <g id=\"text_11\">\n     <!-- 杯 -->\n     <g transform=\"translate(19.988157 116.44082) rotate(-90) scale(0.1 -0.1)\">\n      <defs>\n       <path id=\"MicrosoftJhengHeiRegular-3756\" d=\"M 2809 2394 \nL 2606 2113 \nQ 2206 2631 1850 2988 \nL 1850 -347 \nL 1528 -347 \nL 1528 2956 \nQ 1097 1953 594 1288 \nL 397 1594 \nQ 1084 2497 1503 3700 \nL 475 3700 \nL 475 4025 \nL 1528 4025 \nL 1528 5269 \nL 1850 5269 \nL 1850 4025 \nL 2759 4025 \nL 2759 3700 \nL 1850 3700 \nL 1850 3431 \nQ 2406 2906 2809 2394 \nz\nM 6034 1422 \nL 5819 1147 \nQ 5116 2028 4281 2741 \nL 4281 -347 \nL 3956 -347 \nL 3956 2875 \nQ 3328 1800 2559 1131 \nL 2291 1369 \nQ 3675 2481 4372 4769 \nL 2644 4769 \nL 2644 5106 \nL 5978 5106 \nL 5978 4769 \nL 4728 4769 \nL 4281 3566 \nL 4281 3181 \nQ 5284 2350 6034 1422 \nz\n\" transform=\"scale(0.015625)\"/>\n      </defs>\n      <use xlink:href=\"#MicrosoftJhengHeiRegular-3756\"/>\n     </g>\n    </g>\n   </g>\n   <g id=\"patch_7\">\n    <path d=\"M 49.472727 195.4 \nL 49.472727 27.481641 \n\" style=\"fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square\"/>\n   </g>\n   <g id=\"patch_8\">\n    <path d=\"M 378 195.4 \nL 378 27.481641 \n\" style=\"fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square\"/>\n   </g>\n   <g id=\"patch_9\">\n    <path d=\"M 49.472727 195.4 \nL 378 195.4 \n\" style=\"fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square\"/>\n   </g>\n   <g id=\"patch_10\">\n    <path d=\"M 49.472727 27.481641 \nL 378 27.481641 \n\" style=\"fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square\"/>\n   </g>\n   <g id=\"text_12\">\n    <!-- 400 -->\n    <g transform=\"translate(82.158069 66.473433) scale(0.09 -0.09)\">\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-17\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n    </g>\n   </g>\n   <g id=\"text_13\">\n    <!-- 410 -->\n    <g transform=\"translate(164.661151 63.274988) scale(0.09 -0.09)\">\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-17\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-14\" transform=\"translate(57.953125 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n    </g>\n   </g>\n   <g id=\"text_14\">\n    <!-- 460 -->\n    <g transform=\"translate(247.164233 47.282763) scale(0.09 -0.09)\">\n     <defs>\n      <path id=\"MicrosoftJhengHeiRegular-19\" d=\"M 3138 4284 \nQ 2756 4475 2347 4475 \nQ 1681 4475 1297 3892 \nQ 913 3309 916 2328 \nL 931 2328 \nQ 1266 3022 2041 3022 \nQ 2675 3022 3053 2609 \nQ 3431 2197 3431 1525 \nQ 3431 834 3006 376 \nQ 2581 -81 1922 -81 \nQ 1166 -81 770 509 \nQ 375 1100 375 2125 \nQ 375 3353 890 4137 \nQ 1406 4922 2338 4922 \nQ 2844 4922 3138 4781 \nL 3138 4284 \nz\nM 953 1584 \nQ 953 1072 1226 717 \nQ 1500 363 1941 363 \nQ 2369 363 2631 675 \nQ 2894 988 2894 1459 \nQ 2894 1988 2637 2281 \nQ 2381 2575 1934 2575 \nQ 1525 2575 1239 2287 \nQ 953 2000 953 1584 \nz\n\" transform=\"scale(0.015625)\"/>\n     </defs>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-17\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-19\" transform=\"translate(57.953125 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n    </g>\n   </g>\n   <g id=\"text_15\">\n    <!-- 500 -->\n    <g transform=\"translate(329.667315 34.488983) scale(0.09 -0.09)\">\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-18\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(57.953125 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-13\" transform=\"translate(115.90625 0)\"/>\n    </g>\n   </g>\n   <g id=\"text_16\">\n    <!-- 某飲料店銷售量 -->\n    <g transform=\"translate(171.736364 21.481641) scale(0.12 -0.12)\">\n     <defs>\n      <path id=\"MicrosoftJhengHeiRegular-37b7\" d=\"M 5997 1569 \nL 3397 1569 \nL 3397 -325 \nL 3066 -325 \nL 3066 1569 \nL 447 1569 \nL 447 1875 \nL 3066 1875 \nL 3066 2438 \nL 1528 2438 \nL 1528 4384 \nL 513 4384 \nL 513 4703 \nL 1528 4703 \nL 1528 5275 \nL 1875 5275 \nL 1875 4703 \nL 4581 4703 \nL 4581 5275 \nL 4916 5275 \nL 4916 4703 \nL 5947 4703 \nL 5947 4384 \nL 4916 4384 \nL 4916 2438 \nL 3397 2438 \nL 3397 1875 \nL 5997 1875 \nL 5997 1569 \nz\nM 4581 3763 \nL 4581 4384 \nL 1875 4384 \nL 1875 3763 \nL 4581 3763 \nz\nM 4581 2753 \nL 4581 3450 \nL 1875 3450 \nL 1875 2753 \nL 4581 2753 \nz\nM 6034 97 \nL 5778 -141 \nQ 4938 497 3922 916 \nL 4166 1172 \nQ 5313 669 6034 97 \nz\nM 2534 934 \nQ 1516 156 659 -159 \nL 453 122 \nQ 1366 453 2316 1159 \nL 2534 934 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-68d9\" d=\"M 3109 4103 \nL 2869 3891 \nQ 2300 4553 1863 4878 \nQ 1688 4609 1375 4263 \nL 2406 4263 \nL 2406 3956 \nL 1313 3956 \nL 1313 4206 \nQ 975 3822 575 3553 \nL 403 3847 \nQ 1316 4553 1734 5331 \nL 2075 5253 \nQ 2050 5191 2009 5131 \nQ 2641 4647 3109 4103 \nz\nM 5813 4391 \nQ 5672 3306 5306 2484 \nL 5013 2656 \nQ 5303 3263 5428 4072 \nL 3891 4072 \nQ 3684 3475 3309 2869 \nL 3022 3066 \nQ 3663 4069 3897 5319 \nL 4225 5247 \nQ 4125 4759 4006 4391 \nL 5813 4391 \nz\nM 2925 275 \nL 2638 116 \nQ 2588 275 2516 409 \nQ 1591 -25 909 -281 \nL 744 0 \nQ 844 69 844 159 \nL 844 3578 \nL 2784 3578 \nL 2784 1538 \nL 1172 1538 \nL 1172 166 \nQ 1872 441 2375 684 \nQ 2263 919 2100 1119 \nL 2363 1288 \nQ 2719 828 2925 275 \nz\nM 2463 2725 \nL 2463 3256 \nL 1172 3256 \nL 1172 2725 \nL 2463 2725 \nz\nM 2463 1850 \nL 2463 2413 \nL 1172 2413 \nL 1172 1850 \nL 2463 1850 \nz\nM 6028 -91 \nL 5784 -319 \nQ 4663 509 4331 1791 \nQ 4053 494 3072 -306 \nL 2803 -84 \nQ 3475 469 3806 1214 \nQ 4138 1959 4147 3525 \nL 4469 3525 \nQ 4450 3306 4450 3100 \nQ 4450 1019 6028 -91 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-3580\" d=\"M 3028 2875 \nL 2041 2875 \nL 2041 -319 \nL 1709 -319 \nL 1709 2875 \nL 525 2875 \nL 525 3181 \nL 1709 3181 \nL 1709 5294 \nL 2041 5294 \nL 2041 3181 \nL 3028 3181 \nL 3028 2875 \nz\nM 6028 1422 \nL 5369 1294 \nL 5369 -331 \nL 5044 -331 \nL 5044 1228 \nL 3059 856 \nL 3016 1178 \nL 5044 1563 \nL 5044 5275 \nL 5369 5275 \nL 5369 1625 \nL 5984 1741 \nL 6028 1422 \nz\nM 3109 4722 \nQ 2903 4013 2644 3525 \nL 2338 3675 \nQ 2619 4147 2816 4838 \nL 3109 4722 \nz\nM 1331 3694 \nL 1013 3566 \nQ 903 4034 544 4709 \nL 831 4838 \nQ 1194 4194 1331 3694 \nz\nM 4691 3928 \nL 4441 3681 \nQ 4053 4119 3413 4556 \nL 3634 4794 \nQ 4166 4456 4691 3928 \nz\nM 4581 2203 \nL 4331 1947 \nQ 4006 2431 3284 3016 \nL 3525 3250 \nQ 4147 2747 4581 2203 \nz\nM 3059 1422 \nL 2725 1313 \nQ 2650 1747 2328 2406 \nL 2625 2509 \nQ 2947 1847 3059 1422 \nz\nM 1369 2413 \nQ 1144 1319 775 609 \nL 453 750 \nQ 828 1441 1069 2509 \nL 1369 2413 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-2e7e\" d=\"M 6009 4341 \nL 1416 4341 \nL 1416 2369 \nQ 1416 794 703 -288 \nL 422 -97 \nQ 1075 903 1075 2278 \nL 1075 4666 \nL 3284 4666 \nQ 3200 4922 3034 5222 \nL 3391 5300 \nQ 3528 5022 3681 4666 \nL 6009 4666 \nL 6009 4341 \nz\nM 5728 2994 \nL 3700 2994 \nL 3700 1978 \nL 5556 1978 \nL 5556 -341 \nL 5222 -341 \nL 5222 78 \nL 2247 78 \nL 2247 -341 \nL 1906 -341 \nL 1906 1978 \nL 3366 1978 \nL 3366 4031 \nL 3700 4031 \nL 3700 3322 \nL 5728 3322 \nL 5728 2994 \nz\nM 5222 409 \nL 5222 1631 \nL 2247 1631 \nL 2247 409 \nL 5222 409 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-629e\" d=\"M 2719 4103 \nL 2456 3884 \nQ 2150 4300 1619 4744 \nQ 1284 4188 884 3713 \nL 2400 3713 \nL 2400 3413 \nL 1753 3413 \nL 1753 2719 \nL 2578 2719 \nL 2578 2419 \nL 1753 2419 \nL 1753 434 \nQ 1866 453 2484 647 \nL 2497 325 \nQ 1300 -53 525 -213 \nL 416 103 \nQ 825 178 1447 347 \nL 1447 2419 \nL 569 2419 \nL 569 2719 \nL 1447 2719 \nL 1447 3413 \nL 838 3413 \nL 838 3653 \nQ 750 3559 616 3450 \nL 397 3694 \nQ 1078 4366 1563 5313 \nL 1838 5153 \nQ 1831 5122 1766 5013 \nQ 2316 4569 2719 4103 \nz\nM 5703 103 \nQ 5703 -122 5561 -220 \nQ 5419 -319 4981 -319 \nQ 4813 -319 4594 -306 \nL 4488 25 \nQ 4766 9 5053 9 \nQ 5275 9 5325 37 \nQ 5375 66 5375 122 \nL 5375 1516 \nQ 4488 1063 3359 575 \nL 3188 806 \nQ 3069 238 2713 -325 \nL 2438 -122 \nQ 2969 663 2969 2034 \nL 2969 3359 \nL 4153 3359 \nL 4153 5275 \nL 4481 5275 \nL 4481 3359 \nL 5703 3359 \nL 5703 103 \nz\nM 5375 1856 \nL 5375 3041 \nL 3303 3041 \nL 3303 2509 \nQ 4303 2478 5038 2284 \nL 4928 1966 \nQ 4197 2156 3303 2194 \nQ 3303 1556 3200 872 \nQ 4478 1366 5375 1856 \nz\nM 5959 4966 \nQ 5591 4181 5234 3706 \nL 4941 3884 \nQ 5328 4388 5672 5141 \nL 5959 4966 \nz\nM 3641 3841 \nL 3347 3694 \nQ 3213 4181 2753 4953 \nL 3047 5119 \nQ 3472 4400 3641 3841 \nz\nM 2566 1906 \nQ 2456 1263 2297 806 \nL 1991 903 \nQ 2181 1372 2266 1991 \nL 2566 1906 \nz\nM 1147 697 \nL 825 609 \nQ 766 1284 569 1875 \nL 856 1984 \nQ 1031 1425 1147 697 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-2515\" d=\"M 5997 1947 \nL 1319 1947 \nL 1319 3866 \nQ 978 3469 647 3175 \nL 391 3391 \nQ 1294 4213 1844 5319 \nL 2175 5216 \nL 1856 4653 \nL 3413 4653 \nQ 3334 4841 3116 5197 \nL 3431 5294 \nQ 3603 5038 3750 4653 \nL 5919 4653 \nL 5919 4331 \nL 3744 4331 \nL 3744 3878 \nL 5638 3878 \nL 5638 3572 \nL 3744 3572 \nL 3744 3072 \nL 5644 3072 \nL 5644 2772 \nL 3744 2772 \nL 3744 2253 \nL 5997 2253 \nL 5997 1947 \nz\nM 3419 3878 \nL 3419 4331 \nL 1650 4331 \nL 1650 3878 \nL 3419 3878 \nz\nM 3419 3084 \nL 3419 3572 \nL 1650 3572 \nL 1650 3084 \nL 3419 3084 \nz\nM 3419 2253 \nL 3419 2772 \nL 1650 2772 \nL 1650 2253 \nL 3419 2253 \nz\nM 5516 -300 \nL 5184 -300 \nL 5184 38 \nL 1563 38 \nL 1563 -300 \nL 1228 -300 \nL 1228 1478 \nL 5516 1478 \nL 5516 -300 \nz\nM 5184 353 \nL 5184 1153 \nL 1563 1153 \nL 1563 353 \nL 5184 353 \nz\n\" transform=\"scale(0.015625)\"/>\n      <path id=\"MicrosoftJhengHeiRegular-61b6\" d=\"M 5447 3641 \nL 1025 3641 \nL 1025 5113 \nL 5447 5113 \nL 5447 3641 \nz\nM 5106 4494 \nL 5106 4856 \nL 1344 4856 \nL 1344 4494 \nL 5106 4494 \nz\nM 5106 3891 \nL 5106 4256 \nL 1344 4256 \nL 1344 3891 \nL 5106 3891 \nz\nM 5941 3022 \nL 519 3022 \nL 519 3278 \nL 5941 3278 \nL 5941 3022 \nz\nM 5991 -172 \nL 447 -172 \nL 447 84 \nL 3053 84 \nL 3053 506 \nL 831 506 \nL 831 756 \nL 3053 756 \nL 3053 1166 \nL 1019 1166 \nL 1019 2650 \nL 5434 2650 \nL 5434 1166 \nL 3384 1166 \nL 3384 756 \nL 5613 756 \nL 5613 506 \nL 3384 506 \nL 3384 84 \nL 5991 84 \nL 5991 -172 \nz\nM 5106 2028 \nL 5106 2394 \nL 3384 2394 \nL 3384 2028 \nL 5106 2028 \nz\nM 3053 2028 \nL 3053 2394 \nL 1338 2394 \nL 1338 2028 \nL 3053 2028 \nz\nM 5106 1416 \nL 5106 1784 \nL 3384 1784 \nL 3384 1416 \nL 5106 1416 \nz\nM 3053 1416 \nL 3053 1784 \nL 1338 1784 \nL 1338 1416 \nL 3053 1416 \nz\n\" transform=\"scale(0.015625)\"/>\n     </defs>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-37b7\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-68d9\" transform=\"translate(100 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-3580\" transform=\"translate(200 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-2e7e\" transform=\"translate(300 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-629e\" transform=\"translate(400 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-2515\" transform=\"translate(500 0)\"/>\n     <use xlink:href=\"#MicrosoftJhengHeiRegular-61b6\" transform=\"translate(600 0)\"/>\n    </g>\n   </g>\n  </g>\n </g>\n <defs>\n  <clipPath id=\"p8e4a4746d6\">\n   <rect x=\"49.472727\" y=\"27.481641\" width=\"328.527273\" height=\"167.918359\"/>\n  </clipPath>\n </defs>\n</svg>\n",
    "figure_alt": "某飲料店銷售量",
    "options": [
-    "20",
-    "25",
-    "80",
-    "100"
+    "$20$",
+    "$25$",
+    "$80$",
+    "$100$"
    ]
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "第一季 為 400 杯、第四季 為 500 杯，增加量 $=500 - 400 = 100$ 杯。成長百分率 $=100 \\div  400 \\times  100\\% = 25\\%$。",
+   "steps": [
+    "從圖上讀出 第一季 = 400、第四季 = 500",
+    "增加量 $=500 - 400 = 100$",
+    "成長百分率 = 增加量 ÷ 原本的量 ×$100\\%$",
+    "$100 \\div  400 \\times  100\\% = 25\\%$"
+   ],
+   "trap": "「成長百分之多少」的分母是原本的量；用後來的量當分母會算小。"
   }
  },
  {
@@ -613,12 +679,22 @@
   "web": {
    "stem": "阿哲某月的行駛里程為 9 公里。若阿哲選擇輕量型，則該月的費用為多少元？",
    "options": [
-    "199",
-    "399",
-    "599",
-    "649"
+    "$199$",
+    "$399$",
+    "$599$",
+    "$649$"
    ],
    "passage_id": "M0806-07~09"
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "輕量型含 5 公里，超出 $9 - 5 = 4$ 公里，每 1 公里加收 50 元。故費用 $=199 + 4\\times 50 = 399$ 元。",
+   "steps": [
+    "先看有沒有超出免費額度：$9 > 5$，超出 4 公里",
+    "超出部分費用 $=4 \\times  50 = 200$ 元",
+    "當月費用 = 月租費 $199 + 200 = 399$ 元"
+   ],
+   "trap": "免費額度要先扣掉再乘加收單價，不是整個用量都收費。"
   }
  },
  {
@@ -716,12 +792,22 @@
   "web": {
    "stem": "若阿哲某月的行駛里程為 38 公里，則選擇常用型會比選擇輕量型少付多少元？",
    "options": [
-    "270",
-    "435",
-    "705",
-    "1215"
+    "$270$",
+    "$435$",
+    "$705$",
+    "$1215$"
    ],
    "passage_id": "M0806-07~09"
+  },
+  "web_review": {
+   "answer": "A",
+   "solution": "輕量型：$199 +(38 - 5)\\times 50 = 1849$ 元；常用型：$634 +(38 - 11)\\times 35 = 1579$ 元。兩者相差 $1849 - 1579 = 270$ 元，故常用型少付 270 元。",
+   "steps": [
+    "輕量型費用 $=199 +(38-5)\\times 50 = 1849$ 元",
+    "常用型費用 $=634 +(38-11)\\times 35 = 1579$ 元",
+    "兩者相減：$1849 - 1579 = 270$ 元"
+   ],
+   "trap": "兩個方案的免費額度與加收單價都不同，必須各自算完再相減。"
   }
  },
  {
@@ -820,12 +906,23 @@
   "web": {
    "stem": "當某月的行駛里程超過多少公里時，常用型的費用就會比輕量型低？",
    "options": [
-    "11",
-    "20",
-    "26",
-    "29"
+    "$11$",
+    "$20$",
+    "$26$",
+    "$29$"
    ],
    "passage_id": "M0806-07~09"
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "設當月行駛里程為 $x$ 公里（$x$ 大於兩方案的免費額度）。令兩方案費用相等：$199 +(x - 5)\\times 50 = 634 +(x - 11)\\times 35$，解得 $x = 20$。當 $x = 20$ 時兩者皆為 949 元；當 $x = 21$ 時，輕量型 為 999 元、常用型 為 984 元，常用型較低。故超過 20 公里 時常用型較便宜。",
+   "steps": [
+    "設用量 $x$（超過兩方案的免費額度），列出兩方案的費用式",
+    "$199 +(x-5)\\times 50 = 634 +(x-11)\\times 35$",
+    "整理得 $x(50-35)= 300$ → $x = 20$",
+    "驗證 $x = 20$ 時兩者同為 949 元；再多 1 公里就是常用型較低"
+   ],
+   "trap": "臨界點要讓「兩邊的完整費用」相等，不能只比月租費差或只看免費額度。"
   }
  },
  {
@@ -898,11 +995,21 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"712\" height=\"98\" viewBox=\"0 0 712 98\"><rect width=\"712\" height=\"98\" fill=\"white\"/><rect x=\"46.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"68.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"90.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"112.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"134.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"101.0\" y=\"72.0\" font-family=\"Microsoft JhengHei, PMingLiU, Noto Sans CJK TC, sans-serif\" font-size=\"16\" fill=\"#111827\" text-anchor=\"middle\" font-weight=\"normal\" font-style=\"normal\">第 1 個</text><rect x=\"202.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"224.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"246.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"268.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"290.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"312.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"334.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"356.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"290.0\" y=\"72.0\" font-family=\"Microsoft JhengHei, PMingLiU, Noto Sans CJK TC, sans-serif\" font-size=\"16\" fill=\"#111827\" text-anchor=\"middle\" font-weight=\"normal\" font-style=\"normal\">第 2 個</text><rect x=\"424.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"446.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"468.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"490.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"512.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"534.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"556.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"578.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"600.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"622.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><rect x=\"644.0\" y=\"24.0\" width=\"22\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"545.0\" y=\"72.0\" font-family=\"Microsoft JhengHei, PMingLiU, Noto Sans CJK TC, sans-serif\" font-size=\"16\" fill=\"#111827\" text-anchor=\"middle\" font-weight=\"normal\" font-style=\"normal\">第 3 個</text></svg>",
    "figure_alt": "題目附圖",
    "options": [
-    "8",
-    "71",
-    "74",
-    "77"
+    "$8$",
+    "$71$",
+    "$74$",
+    "$77$"
    ]
+  },
+  "web_review": {
+   "answer": "D",
+   "solution": "第 1 個有 5 個，每多一個圖形就多 3 個，第 25 個圖形比第 1 個多了$(25 - 1)$次，故個數 $=5 +(25 - 1)\\times 3 = 77$ 個。",
+   "steps": [
+    "把個數排成等差數列：首項 5，公差 3",
+    "從第 1 個到第 25 個，只增加了$(25 - 1)$次，不是 25 次",
+    "$5 +(25 - 1)\\times 3 = 77$"
+   ],
+   "trap": "第 $k$ 項要加$(k-1)$次公差，不是 $k$ 次（植樹問題的間隔數）。"
   }
  },
  {
@@ -971,13 +1078,24 @@
    }
   },
   "web": {
-   "stem": "某國政府公布 2023 年的全國用電量為 3200 億度，並預估 2023 年之後的全國用電量逐年增加，且每年增加的全國用電量為其前一年的 5%。根據上述預估，該全國用電量在 2029 年為多少億度？",
+   "stem": "某國政府公布 2023 年的全國用電量為 3200 億度，並預估 2023 年之後的全國用電量逐年增加，且每年增加的全國用電量為其前一年的 $5\\%$。根據上述預估，該全國用電量在 2029 年為多少億度？",
    "options": [
-    "3200 ＋ 7×3200×0.05",
-    "3200×(1.05) 的 6 次方",
-    "3200×(1.05) 的 7 次方",
-    "3200 ＋ 6×3200×0.05"
+    "$3200+7\\times3200\\times0.05$",
+    "$3200\\times(1.05)^6$",
+    "$3200\\times(1.05)^7$",
+    "$3200+6\\times3200\\times0.05$"
    ]
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "每年變成前一年的$(1 + 5\\%)= 1.05$ 倍，從 2023 年到 2029 年共經過 $2029 - 2023 = 6$ 年，所以要乘 6 次，即 $3200\\times (1.05)^{6}$ 億度。",
+   "steps": [
+    "「增加前一年的 $5\\%$」＝ 變成前一年的 1.05 倍",
+    "年數 $=2029 - 2023 = 6$（不是 7）",
+    "逐年變 1.05 倍 → 乘 6 次 → $3200\\times (1.05)^{6}$",
+    "若寫成 $3200 + 6\\times 3200\\times 0.05$ 就變成每年固定增加，是等差不是等比"
+   ],
+   "trap": "百分率成長是「相乘」不是「相加」；年數要用相減，不要多算一年。"
   }
  },
  {
@@ -1074,6 +1192,17 @@
     "$3.3\\times 10^{4}$ 個",
     "$2.3\\times 10^{6}$ 個"
    ]
+  },
+  "web_review": {
+   "answer": "D",
+   "solution": "乙的面積介於甲與丙之間，數量要比甲$(3.6\\times 10^{5})$多、比丙$(2.4\\times 10^{7})$少。逐一檢查四個選項，只有 $2.3\\times 10^{6}$ 個 落在這個範圍內。",
+   "steps": [
+    "先寫出範圍：比甲多、比丙少",
+    "科學記號比大小：先比 10 的次方，次方相同才比係數",
+    "把明顯小於甲、或明顯大於丙的選項先刪掉",
+    "剩下的 $2.3\\times 10^{6}$ 個 就是答案"
+   ],
+   "trap": "夾擠題要同時檢查上下兩個界線，只檢查一邊就會多選。"
   }
  },
  {
@@ -1145,15 +1274,26 @@
    }
   },
   "web": {
-   "stem": "如圖，圓 O 的半徑為 15，AB 為圓 O 上的一條弦，且 AB = 24。求圓心 O 到弦 AB 的距離為何？",
+   "stem": "如圖，圓 $O$ 的半徑為 15，$\\overline{AB}$ 為圓 $O$ 上的一條弦，且 $\\overline{AB}=24$。求圓心 $O$ 到弦 $\\overline{AB}$ 的距離為何？",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"300\" viewBox=\"0 0 360 300\" font-family=\"Microsoft JhengHei, PMingLiU, Noto Sans CJK TC, sans-serif\">\n  <rect width=\"360\" height=\"300\" fill=\"white\"/>\n  <circle cx=\"180\" cy=\"150\" r=\"118\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\"/>\n  <circle cx=\"180\" cy=\"150\" r=\"3\" fill=\"#222\"/>\n  <text x=\"166\" y=\"155\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">O</text>\n  <line x1=\"180\" y1=\"150\" x2=\"73.056\" y2=\"199.869\" stroke=\"#222\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"180\" y1=\"150\" x2=\"286.944\" y2=\"199.869\" stroke=\"#222\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"73.056\" y1=\"199.869\" x2=\"286.944\" y2=\"199.869\" stroke=\"#222\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"73.056\" cy=\"199.869\" r=\"3\" fill=\"#222\"/>\n  <text x=\"59.461\" y=\"206.208\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">A</text>\n  <circle cx=\"286.944\" cy=\"199.869\" r=\"3\" fill=\"#222\"/>\n  <text x=\"300.539\" y=\"206.208\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#222\" style=\"font-style:italic\">B</text>\n</svg>",
    "figure_alt": "題目附圖",
    "options": [
-    "9",
-    "15",
-    "18",
-    "27"
+    "$9$",
+    "$15$",
+    "$18$",
+    "$27$"
    ]
+  },
+  "web_review": {
+   "answer": "A",
+   "solution": "圓心到弦的垂線會平分該弦，設垂足為 $M$，則 $AM = 24 \\div  2 = 12$。在直角三角形 $OMA$ 中，$OA = 15$（半徑）為斜邊，故圓心到弦的距離 $OM = \\sqrt{15^{2} - 12^{2}} = 9$。",
+   "steps": [
+    "從圓心 $O$ 對弦 $AB$ 作垂線，垂足設為 $M$ → 垂線平分弦",
+    "$AM = AB \\div  2 = 12$",
+    "直角三角形 $OMA$：斜邊 $OA = 15$（半徑）",
+    "畢氏定理：$OM = \\sqrt{15^{2} - 12^{2}} = 9$"
+   ],
+   "trap": "半徑不是直接減半弦——三者是直角三角形的斜邊與兩股，要用畢氏定理。"
   }
  },
  {
@@ -1237,13 +1377,25 @@
    }
   },
   "web": {
-   "stem": "已知正整數 M 的因數中，除了 M 之外最大的因數是 5²×7；正整數 N 的因數中，除了 N 之外最大的因數是 3²×5。甲、乙兩人提出以下看法：\n【甲】 125 一定是 M 的因數\n【乙】 27 一定是 N 的因數\n對於甲、乙兩人的看法，下列判斷何者正確？",
+   "stem": "已知正整數 $M$ 的因數中，除了 $M$ 之外最大的因數是 $5^2\\times 7$；正整數 $N$ 的因數中，除了 $N$ 之外最大的因數是 $3^2\\times 5$。甲、乙兩人提出以下看法：\n【甲】 125 一定是 $M$ 的因數\n【乙】 27 一定是 $N$ 的因數\n對於甲、乙兩人的看法，下列判斷何者正確？",
    "options": [
     "甲、乙皆正確",
     "甲、乙皆錯誤",
     "甲正確，乙錯誤",
     "甲錯誤，乙正確"
    ]
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "「除了自己以外最大的因數」＝ 該數 ÷ 它的最小質因數。所以 $M = 5^{2}\\times 7 \\times  p$，其中 $p$ 是 $M$ 的最小質因數，故 $p$ 不大於 5。\n甲：$M$ 的最小質因數可能是 2、3、5，$M$ 可能為 350、525、875，其中 125 就不是 350 的因數。\n乙：$N$ 的最小質因數可能是 2、3，$N$ 可能為 90、135，其中 27 就不是 90 的因數。\n故答案為「甲、乙皆錯誤」。",
+   "steps": [
+    "把「除了自己以外最大的因數」翻譯成：原數 ÷ 最小質因數",
+    "$M = 5^{2}\\times 7 \\times  p$，且 $p$ 必須是質數、不大於 5",
+    "逐一代入可能的 $p$，檢查 125 是不是每個 $M$ 的因數（甲）",
+    "同樣方式檢查 27 與 $N$（乙）",
+    "只要找得到一個反例，「一定」就不成立"
+   ],
+   "trap": "最小質因數不只一種可能時，要每一種都檢查；只要有一個反例，「一定」就被推翻。"
   }
  },
  {
@@ -1316,13 +1468,24 @@
    }
   },
   "web": {
-   "stem": "某運動用品店舉辦優惠活動，購買的球具原價合計滿 1100 元可折扣 150 元。圖(一)為阿哲、小柔兩人的對話情形。根據圖中的對話計算，阿哲實際要分攤多少元？\n\n阿哲：我要買的球具原價只有 750 元，沒辦法折扣。\n小柔：我要買的球具原價 375 元，也不到 1100 元。我們一起買的話，就能折扣 150 元。\n阿哲：那就一起買吧！依我們要買的球具原價的比，來分攤折扣後的總金額。",
+   "stem": "某運動用品店舉辦優惠活動，購買的球具原價合計滿 1100 元可折扣 150 元。根據下方阿哲與小柔的對話計算，阿哲實際要分攤多少元？\n\n阿哲：我要買的球具原價只有 750 元，沒辦法折扣。\n小柔：我要買的球具原價 375 元，也不到 1100 元。我們一起買的話，就能折扣 150 元。\n阿哲：那就一起買吧！依我們要買的球具原價的比，來分攤折扣後的總金額。",
    "options": [
-    "600",
-    "650",
-    "675",
-    "975"
+    "$600$",
+    "$650$",
+    "$675$",
+    "$975$"
    ]
+  },
+  "web_review": {
+   "answer": "B",
+   "solution": "兩人原價合計 $750 + 375 = 1125$ 元（滿 1100 元），折扣後應付 $1125 - 150 = 975$ 元。依原價比 $750:375$ 分攤，阿哲 要付 $975 \\times  \\frac{750}{1125} = 650$ 元。",
+   "steps": [
+    "先確認合計 1125 元有滿 1100 元，可折 150 元",
+    "折後總金額 $=1125 - 150 = 975$ 元",
+    "依原價比分攤：阿哲 佔 $\\frac{750}{1125}$",
+    "$975 \\times  \\frac{750}{1125} = 650$ 元"
+   ],
+   "trap": "折扣是「按原價比」分攤，不是各自減一半，也不是全算在誰身上。"
   }
  }
 ]

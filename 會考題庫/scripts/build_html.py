@@ -12,6 +12,7 @@ BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 QUESTION_CONTENT_JS = Path(__file__).with_name("question_content.js").read_text(encoding="utf-8")
 QUESTION_CONTENT_CSS = '.qstem{margin:0 0 8px;white-space:pre-wrap}\n.qfigure{display:block;width:100%;max-width:25rem;margin:0 auto;border:0}\n.qoptions{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}\n.qtablewrap{overflow-x:auto;margin:8px 0}\n.qtable{border-collapse:collapse;margin:0 auto;text-align:center}\n.qtable caption{padding:4px;font-weight:700}\n.qtable :is(th,td){border:1px solid #64748b;padding:6px clamp(5px,2vw,14px);white-space:nowrap}\n.qtable th{background:#f1f5f9}\n.qpassage{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}\n'
+QUESTION_CONTENT_CSS += ".qweb .katex-display{overflow-x:auto;overflow-y:hidden}\n"
 
 questions = []
 for y in range(103, 116):
@@ -570,12 +571,12 @@ function card(q){
     </div>
     <div class="guide" id="guide-${q.id}">
       <b style="color:var(--blue)">解題引導</b>（每按一次「逐步引導」多顯示一步）
-      ${q.steps.map((s,i)=>`<div class="step" id="step-${q.id}-${i}"><span class="sn">步驟 ${i+1}</span>　${s}</div>`).join('')}
+      ${(q.web_review?.steps ?? q.steps).map((s,i)=>`<div class="step" id="step-${q.id}-${i}"><span class="sn">步驟 ${i+1}</span>　${q.web_review ? escH(s) : s}</div>`).join('')}
     </div>
     <div class="sol" id="sol-${q.id}">
-      <div class="ansline">✅ 答案：${q.answer}</div>
-      <div>${escH(q.solution)}</div>
-      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.trap)}</div>`:''}
+      <div class="ansline">✅ 答案：${escH(q.web_review?.answer ?? q.answer)}</div>
+      <div>${escH(q.web_review?.solution ?? q.solution)}</div>
+      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.web_review?.trap ?? q.trap)}</div>`:''}
     </div>
   </div>`;
 }
@@ -703,8 +704,8 @@ function cardMini(q){
       <label class="pickbox"><input type="checkbox" ${picked.has(q.id)?'checked':''} onchange="togglePick('${q.id}',this.checked)">選入補強卷</label>
     </div>
     <div class="sol" id="msol-${uid}">
-      <div class="ansline">✅ 答案：${q.answer}</div><div>${escH(q.solution)}</div>
-      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.trap)}</div>`:''}
+      <div class="ansline">✅ 答案：${escH(q.web_review?.answer ?? q.answer)}</div><div>${escH(q.web_review?.solution ?? q.solution)}</div>
+      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.web_review?.trap ?? q.trap)}</div>`:''}
     </div>
   </div>`;
 }
@@ -769,8 +770,8 @@ function stuCard(q){
       <label class="pickbox"><input type="checkbox" ${picked.has(q.id)?'checked':''} onchange="togglePick('${q.id}',this.checked)">選入補強卷</label>
     </div>
     <div class="sol" id="ssol-${q.id}">
-      <div class="ansline">✅ 答案：${q.answer}</div><div>${escH(q.solution)}</div>
-      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.trap)}</div>`:''}
+      <div class="ansline">✅ 答案：${escH(q.web_review?.answer ?? q.answer)}</div><div>${escH(q.web_review?.solution ?? q.solution)}</div>
+      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.web_review?.trap ?? q.trap)}</div>`:''}
     </div>
     <div id="srec-m-${q.id}" style="display:none;background:var(--blue-bg);border-radius:10px;padding:8px 12px;margin-top:8px"></div>
     <div id="srec-s-${q.id}" style="display:none;background:var(--green-bg);border-radius:10px;padding:8px 12px;margin-top:8px"></div>
@@ -873,8 +874,8 @@ function analyze(){
           <button class="btn btn-ghost" onclick="miniSolQ('${qid}',this)">📖 本題詳解</button>
         </div>
         <div class="sol" id="wsol-${qid}">
-          <div class="ansline">✅ 答案：${q.answer}</div><div>${escH(q.solution)}</div>
-          ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.trap)}</div>`:''}
+          <div class="ansline">✅ 答案：${escH(q.web_review?.answer ?? q.answer)}</div><div>${escH(q.web_review?.solution ?? q.solution)}</div>
+          ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.web_review?.trap ?? q.trap)}</div>`:''}
         </div>
         <div id="rec-m-${qid}" style="display:none;background:var(--blue-bg);border-radius:10px;padding:8px 12px;margin-top:8px"></div>
         <div id="rec-s-${qid}" style="display:none;background:var(--green-bg);border-radius:10px;padding:8px 12px;margin-top:8px"></div>
@@ -971,7 +972,8 @@ async function exportQuiz(){
                 k: q.type==='choice' ? btoa(q.answer+'|'+q.id) : '',
                 // e：交卷後訂正用（正解＋詳解＋逐步引導＋易錯提醒），base64 以免直接被看到
                 e: btoa(unescape(encodeURIComponent(JSON.stringify({
-                     a: q.answer||'', s: q.solution||'', st: q.steps||[], tp: q.trap||''
+                     a: q.web_review?.answer ?? (q.answer||''), s: q.web_review?.solution ?? (q.solution||''),
+                     st: q.web_review?.steps ?? (q.steps||[]), tp: q.web_review?.trap ?? (q.trap||'')
                    }))))});
   }
   const safeTitle = title.replace(/[<>&"]/g,'');
@@ -1276,8 +1278,8 @@ function conceptQHtml(ci, qi){
     ${['A','B','C','D'].map((L,k)=>`<button class="copt" onclick="cAnswer(${ci},${qi},'${L}',this)">(${L}) ${q.options[k]}</button>`).join('')}
     <div class="cfeedback" id="cfb-${ci}-${qi}"></div>
     <div class="sol" id="csol-${ci}-${qi}">
-      <div class="ansline">✅ 答案：(${q.answer})</div><div>${escH(q.solution)}</div>
-      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.trap)}</div>`:''}
+      <div class="ansline">✅ 答案：(${q.answer})</div><div>${escH(q.web_review?.solution ?? q.solution)}</div>
+      ${q.trap?`<div class="trap"><b>⚠ 易錯提醒：</b>${escH(q.web_review?.trap ?? q.trap)}</div>`:''}
     </div>
   </div>`;
 }
@@ -2125,6 +2127,7 @@ def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_
         if include_fallback_image or not q.get("web"):
             b64 = base64.b64encode((BASE / q["img"]).read_bytes()).decode()
             img = "data:image/png;base64," + b64
+        review = q.get("web_review", {})
         items.append({
             "id": q["id"], "year": q["year"], "num": q["num"], "type": q["type"],
             "img": img,
@@ -2132,8 +2135,8 @@ def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_
             "k": base64.b64encode(f"{q['answer']}|{q['id']}".encode()).decode() if q["type"] == "choice" else "",
             # e：交卷後訂正用（正解＋詳解＋逐步引導＋易錯提醒）
             "e": base64.b64encode(json.dumps({
-                "a": q.get("answer", ""), "s": q.get("solution", ""),
-                "st": q.get("steps", []), "tp": q.get("trap", ""),
+                "a": review.get("answer", q.get("answer", "")), "s": review.get("solution", q.get("solution", "")),
+                "st": review.get("steps", q.get("steps", [])), "tp": review.get("trap", q.get("trap", "")),
             }, ensure_ascii=False).encode("utf-8")).decode(),
         })
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
