@@ -1333,6 +1333,11 @@ header h1{margin:0;font-size:1.18rem;letter-spacing:.01em}
 .qstem{margin:0 0 8px;white-space:pre-wrap}
 .qfigure{display:block;width:100%;max-width:25rem;margin:0 auto;border:0}
 .qoptions{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.qtablewrap{overflow-x:auto;margin:8px 0}
+.qtable{border-collapse:collapse;margin:0 auto;text-align:center}
+.qtable caption{padding:4px;font-weight:700}
+.qtable :is(th,td){border:1px solid #64748b;padding:6px clamp(5px,2vw,14px);white-space:nowrap}
+.qtable th{background:#f1f5f9}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opt{padding:18px 0;font-size:1.3rem;font-weight:800;text-align:center;border:2px solid var(--line);
      border-radius:14px;background:#fff;cursor:pointer;user-select:none;min-height:56px;transition:all .12s}
@@ -1504,23 +1509,45 @@ document.getElementById('doneT').textContent = ITEMS.length;
 const SRCLBL = {HL1:'翰林模擬 110', HL2:'翰林模擬 111', HL112:'翰林模擬 112', HL113:'翰林模擬 113', HL110T3:'翰林模擬 110 第3次', HL111T3:'翰林模擬 111 第3次', HL112T2:'翰林模擬 112 第2次', HL113T3:'翰林模擬 113 第3次'};
 
 function questionImage(q, number){
-  return `<img class="qimg" src="${q.img}" alt="第${number}題">`;
+  return q.img
+    ? `<img class="qimg" src="${q.img}" alt="第${number}題">`
+    : '<p role="status">這一題暫時無法顯示。</p>';
+}
+
+function questionTable(table){
+  const {caption, headers, rows} = table;
+  if(typeof caption !== 'string' || !Array.isArray(headers) || !headers.length ||
+     !Array.isArray(rows) || !rows.length ||
+     !rows.every(row => Array.isArray(row) && row.length === headers.length)) return '';
+  return `<div class="qtablewrap"><table class="qtable">
+    <caption>${esc(caption)}</caption>
+    <thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>
+      ${cells.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
 }
 
 function questionContent(q, number){
   const web = q.web;
   if(q.type !== 'choice' || !web || typeof web.stem !== 'string' || !web.stem.trim() ||
      !Array.isArray(web.options) || web.options.length !== 4 ||
-     !web.options.every(option => typeof option === 'string' && option.trim()) ||
-     typeof web.svg !== 'string' || !web.svg.startsWith('<svg ') ||
-     typeof web.figure_alt !== 'string' || !web.figure_alt.trim()){
+     !web.options.every(option => typeof option === 'string' && option.trim())){
     return questionImage(q, number);
   }
-  const figure = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(web.svg);
-  const alt = esc(web.figure_alt).replace(/"/g, '&quot;');
+  let visual = '';
+  if('svg' in web || 'figure_alt' in web){
+    if(typeof web.svg !== 'string' || !web.svg.startsWith('<svg ') ||
+       typeof web.figure_alt !== 'string' || !web.figure_alt.trim()) return questionImage(q, number);
+    const figure = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(web.svg);
+    const alt = esc(web.figure_alt).replace(/"/g, '&quot;');
+    visual = `<img class="qimg qfigure" src="${figure}" alt="${alt}">`;
+  }else if('table' in web){
+    visual = web.table && questionTable(web.table);
+    if(!visual) return questionImage(q, number);
+  }
   return `<div class="qweb">
     <p class="qstem">${esc(web.stem)}</p>
-    <img class="qimg qfigure" src="${figure}" alt="${alt}">
+    ${visual}
     <ul class="qoptions">${web.options.map((option, i) =>
       `<li>(${"ABCD"[i]}) ${esc(option)}</li>`).join('')}</ul>
   </div>`;
@@ -1553,7 +1580,8 @@ ITEMS.forEach((q, i) => {
   const figure = document.getElementById('q-' + q.id).querySelector('.qfigure');
   if(figure){
     figure.addEventListener('error', () => {
-      figure.closest('.qweb').outerHTML = questionImage(q, i+1);
+      if(q.img) figure.closest('.qweb').outerHTML = questionImage(q, i+1);
+      else figure.outerHTML = '<p role="status">附圖暫時無法顯示。</p>';
     }, {once:true});
   }
 });
@@ -2047,17 +2075,22 @@ out2.write_text(html2, encoding="utf-8")
 print("written", out2, f"{out2.stat().st_size/1024/1024:.1f} MB")
 
 
-def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_cls=""):
+def make_quiz(question_ids, title, out_path, submit_url="", print_pdf="", fixed_cls="",
+              include_fallback_image=True):
     """由 Python 端直接產生線上試卷（與網頁匯出功能同一模板）
-    print_pdf：紙本作答卷 PDF 的相對路徑（放同一部署資料夾），空字串＝不顯示下載鈕"""
+    print_pdf：紙本作答卷 PDF 的相對路徑（放同一部署資料夾），空字串＝不顯示下載鈕
+    include_fallback_image：可省略已有網頁內容的題目所用的整題備援圖。"""
     idx = {q["id"]: q for q in questions}
     items = []
     for qid in question_ids:
         q = idx[qid]
-        b64 = base64.b64encode((BASE / q["img"]).read_bytes()).decode()
+        img = ""
+        if include_fallback_image or not q.get("web"):
+            b64 = base64.b64encode((BASE / q["img"]).read_bytes()).decode()
+            img = "data:image/png;base64," + b64
         items.append({
             "id": q["id"], "year": q["year"], "num": q["num"], "type": q["type"],
-            "img": "data:image/png;base64," + b64,
+            "img": img,
             **({"web": q["web"]} if "web" in q else {}),
             "k": base64.b64encode(f"{q['answer']}|{q['id']}".encode()).decode() if q["type"] == "choice" else "",
             # e：交卷後訂正用（正解＋詳解＋逐步引導＋易錯提醒）
